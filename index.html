@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+    
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <div class="card border-primary mt-5">
+                <div class="card-body">
+                    <h5 class="card-title text-center">Login</h5>
+
+                    <form>
+                    <div class="form-group">
+                    <label for="username">Usuário</label>
+                    <input type="text" class="form-control" id="username" placeholder="Digite seu usuário">
+                    </div>
+
+                    <div class="form-group">
+                <label for="password">Senha</label>
+                <div class="input-group">
+                  <input type="password" class="form-control" id="password" placeholder="Digite sua senha">
+                  <div class="input-group-append">
+                    <button type="button" class="btn btn-outline-secondary" id="togglePassword">
+                      <i class="fa fa-eye"></i> Mostrar
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('togglePassword').addEventListener('click', function() {
+    const passwordInput = document.getElementById('password');
+    const toggleBtn = this;
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleBtn.innerHTML = '<i class="fa fa-eye-slash"></i> Ocultar';
+    } else {
+        passwordInput.type = 'password';
+        toggleBtn.innerHTML = '<i class="fa fa-eye"></i> Mostrar';
+    }
+});
+</script>
+
+</body>
+</html>
